@@ -6,7 +6,7 @@ Free and open source tail cleaner for Linux, Windows and macOS (VST3 and standal
 
 <p align="center"><img src="docs/screenshot.png" width="900" alt="Tail Chaser window"><br><sub>The real plugin window.</sub></p>
 
-**[Download the latest release](https://github.com/SpeakingColors/TailChaser/releases)** (test builds: measured, not yet tried in many DAWs). [Manual (PDF)](docs/TailChaser-manual.pdf)
+**[Download the latest release](https://github.com/SpeakingColors/TailChaser/releases)**. [Manual (PDF)](docs/TailChaser-manual.pdf)
 
 ## What it does
 - Finds tails by itself while you play, in 1 to 4 frequency bands. Held notes and new hits are left alone.
