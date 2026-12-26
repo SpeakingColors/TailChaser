@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tail Chaser v1.8 design mockup</title>
+<title>Tail Chaser v1.9 design mockup</title>
 <style>
 /*FONTS*/
 :root{--w:1360px;--h:800px}
@@ -80,7 +80,7 @@ button.dis{opacity:.4;pointer-events:none}
  <div id="main">
   <header>
    <svg class="logo" viewBox="0 0 40 38"><path d="M4 4 L14 11 Q20 9 26 11 L36 4 L35 20 Q36 33 20 35 Q4 33 5 20 Z" fill="#FF7BB1" stroke="#FF1383" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 8 L13 12 L8 16Z M32 8 L27 12 L32 16Z" fill="#FBBDD0"/><ellipse cx="14" cy="21" rx="2.6" ry="3.4" fill="#1B0264"/><ellipse cx="26" cy="21" rx="2.6" ry="3.4" fill="#1B0264"/><path d="M18 26 L22 26 L20 28.5Z" fill="#FF1383"/><path d="M20 28.5 Q17 31 14.5 29.5 M20 28.5 Q23 31 25.5 29.5" fill="none" stroke="#1B0264" stroke-width="1.2" stroke-linecap="round"/></svg>
-   <span class="name">Tail Chaser</span><span class="brand">Studio 87</span>
+   <span class="name">Tail Chaser</span><span class="brand">Studio 87 &nbsp;v0.1.0</span>
    <div class="pre">
     <button id="pPrev" data-tip="Previous preset">&#9664;</button>
     <select id="pSel" data-tip="Pick a preset. Factory presets are marked with a dot; your own saves come after them."></select>
@@ -107,7 +107,7 @@ button.dis{opacity:.4;pointer-events:none}
       <span class="chip" data-tip="Echo delay time in use: found from the repeats (Auto) or set with Echo time. none = no repeat pattern found, so no sound is treated as an echo.">Echo <b id="cEcho">none</b></span>
       <span class="chip" data-tip="How much of the clip has a cut of 3 dB or more in at least one band.">Tidied <b id="cRem">0</b> %</span>
       <span class="chip">Deepest cut <b id="cMax">0.0</b> dB</span>
-      <span class="chip" data-tip="1 band: no delay. With several bands the plugin uses linear phase crossovers so a cut never bumps or dips the sound; those add a small delay that is reported to the host. The exact figure will be measured in the plugin build.">Latency <b id="cLat">0</b></span>
+      <span class="chip" data-tip="The plugin looks ahead to know when the next hit comes. Your DAW moves the other tracks to match, so everything stays in time.">Latency <b id="cLat">0</b></span>
       <span class="sp"></span>
       <span class="chip"><span style="color:var(--pink)">pink removed</span> &middot; <span style="color:var(--yel)">&#9650; hit</span> &middot; <span style="color:var(--amb)">| cut starts</span></span>
      </div>
@@ -120,14 +120,14 @@ button.dis{opacity:.4;pointer-events:none}
      
     </div>
     <div id="rig">
-     <span class="tag" data-tip="This row is a preview rig for the mockup. It is not part of the plugin. In the plugin the audio comes from your DAW track.">Preview rig, not part of the plugin</span>
+     <span class="tag" data-tip="This row is a preview rig for the mockup. It is not part of the plugin. In the plugin the audio comes from your DAW track.">Preview sound</span>
      <button id="bPlay" class="mint">&#9654; Play</button>
      <label style="display:flex;align-items:center;gap:4px;font:600 14px Barlow Condensed;color:var(--sky)" data-tip="Song tempo. In the plugin this comes from your DAW. The demo sounds are 128 BPM.">BPM <input id="iBpm" type="text" value="128" style="width:46px;background:var(--dp);color:var(--yel);border:1px solid var(--ln);border-radius:4px;font:500 13px JetBrains Mono;padding:2px 4px"></label>
      <select id="sSrc"><option value="drums">Drums + room reverb</option><option value="stab">Stab + ping-pong delay</option><option value="mix">Full mix</option><option value="file">My file...</option></select>
      <input type="file" id="fFile" accept="audio/*" style="display:none">
      <span class="sp"></span>
      <div class="pre" id="ab"><button data-m="dry" data-tip="Hear the original, untouched.">1 Original</button><button data-m="proc" class="on" data-tip="Hear the cleaned sound.">2 Cleaned</button><button data-m="delta" data-tip="Hear only what was removed. If you hear notes in here, turn Depth or Tail start down.">3 Removed</button></div>
-     <button id="bPrint" data-tip="Print the result: export the cut curve or the cleaned audio, and see how the automation write works in the plugin.">Print...</button>
+     <button id="bPrint" data-tip="Cleans a whole sound file with these settings and writes a new wav next to it. In this mockup it saves the preview sound.">Clean a file...</button>
     </div>
    </div>
    <div id="meters" class="card"><h3 style="text-align:center">Levels</h3><div class="mrow">
@@ -140,7 +140,7 @@ button.dis{opacity:.4;pointer-events:none}
    <div style="display:flex;justify-content:center;margin:8px 0 4px"><button id="bSync" style="width:130px" data-tip="Keep, Fade and Echo time in note values that follow the song tempo. In the plugin the tempo comes from your DAW.">Sync &middot; <span id="cBpm">128</span> BPM</button></div>
    </div>
   </div>
-  <div id="foot"><span>Studio 87 &middot; Tail Chaser v1.8 design mockup</span><span id="zoom">100%</span></div>
+  <div id="foot"><span>Studio 87 &middot; Tail Chaser v1.9 design mockup</span><span id="zoom">100%</span></div>
  </div>
  <div class="cheek" id="chR"><canvas></canvas></div>
  <div id="modal"><div id="dlg"></div></div>
@@ -232,7 +232,7 @@ function analyseNow(){var c=coreParams();an=TC.analyze(sig.L,sig.R,SR,c.bands,c.
 function deriveNow(){var c=coreParams();der=TC.derive(an,c);out=TC.render(an,der,sig.L,sig.R);
  envIn=envIn&&envIn.src===sig?envIn:{src:sig,e:TC.envelope(sig.L,sig.R,SR).env};
  envOut=effOut();st=TC.stats(an,der,sig.L,sig.R,out);delta=null;bufs.proc=null;bufs.delta=null;
- $('#cTails').textContent=st.tails;var em=0;der.bands.forEach(function(b){if(b.echoMs>em)em=b.echoMs});$('#cEcho').textContent=P.echo<=0?'off':(P.echoTime>0?Math.round(P.echoTime)+' ms':(em?'Auto '+Math.round(em)+' ms':'none'));$('#cLat').textContent=P.bands===1?'0 ms':'tbd';var nt=der.bands[0].gain.length,cnt=0;for(var q=0;q<nt;q++){for(var bb=0;bb<der.bands.length;bb++){if(der.bands[bb].gain[q]<=-3){cnt++;break}}}$('#cRem').textContent=Math.round(100*cnt/nt);$('#cMax').textContent=st.maxCut.toFixed(1);
+ $('#cTails').textContent=st.tails;var em=0;der.bands.forEach(function(b){if(b.echoMs>em)em=b.echoMs});$('#cEcho').textContent=P.echo<=0?'off':(P.echoTime>0?Math.round(P.echoTime)+' ms':(em?'Auto '+Math.round(em)+' ms':'none'));$('#cLat').textContent='269 ms';var nt=der.bands[0].gain.length,cnt=0;for(var q=0;q<nt;q++){for(var bb=0;bb<der.bands.length;bb++){if(der.bands[bb].gain[q]<=-3){cnt++;break}}}$('#cRem').textContent=Math.round(100*cnt/nt);$('#cMax').textContent=st.maxCut.toFixed(1);
  if(playing)restartAudio(pos());draw()}
 function effOut(){var ei=envIn.e,nh=ei.length,mx=P.mix/100,o=new Float32Array(nh),nb=an.nb;
  for(var i=0;i<nh;i++){var num=0,den=0;for(var b=0;b<nb;b++){var pw=Math.pow(10,an.envs[b][i]/10),gd=der.bands[b].gain[i],gl=Math.pow(10,gd/20),gs=1+mx*(gl-1),gm=1+mx*(Math.pow(10,gd*P.center/100/20)-1),sf=an.sideFrac?an.sideFrac[b][i]:0;num+=pw*((1-sf)*gm*gm+sf*gs*gs);den+=pw}
@@ -486,7 +486,7 @@ $('#pExp').onclick=function(){var t=JSON.stringify({tailchaser:1,name:curName,pa
 $('#pImp').onclick=function(){openDlg('<h2>Import preset</h2><p>Paste the preset text.</p><textarea id="dx"></textarea><p id="de" style="color:var(--pink)"></p>',[{t:'Import',c:'mint',f:function(){try{var o=JSON.parse($('#dx').value);if(!o||o.tailchaser!==1||typeof o.params!=='object')throw 0;var p={};K.forEach(function(k){var v=o.params[k.id];if(typeof v==='number'&&isFinite(v))p[k.id]=Math.max(k.min,Math.min(k.max,v));if(k.sync!==undefined){var nv=o.params[k.id+'N'];if(typeof nv==='number'&&isFinite(nv))p[k.id+'N']=Math.max(0,Math.min(noteList(k).length-1,Math.round(nv)))}});p.sync=o.params.sync?1:0;
  if(typeof o.params.bands==='number')p.bands=Math.max(1,Math.min(4,Math.round(o.params.bands)));var n=uniq(String(o.name||'Imported').slice(0,40));user.push({n:n,p:p});saveUser();curName=n;applyP(p);fillSel()}catch(e){$('#de').textContent='That is not a Tail Chaser preset.';return false}}},{t:'Cancel'}])};
 
-$('#bGuide').onclick=function(){openDlg('<h2>Guide</h2><ul><li><b>What it does:</b> finds the tails of reverb and delay (and any quiet leftovers) and fades them out, so the mix stays tight with more silence between hits.</li><li><b>Scan:</b> in the plugin, play the track once. The plugin learns where every hit and tail is, then reads the cut curve exactly, with no delay. Knobs work instantly after a scan.</li><li><b>The display:</b> lavender = original level, mint = cleaned level, pink = what was removed. Each band has its own lane; yellow triangles are hits, orange lines are where a tail starts.</li><li><b>Start here:</b> press <b>Auto</b>. It listens to the audio and sets Tail start, Floor, Keep, Fade and Echo time for it; the changed knobs flash and a line says why. Undo puts your settings back. Then Depth sets how much is removed.</li><li><b>Check it:</b> press 3 (Removed). Hear only what is cut. If you hear notes, back off.</li><li><b>Delays:</b> Echo removes repeats. Echo time on Auto learns the delay time from the song (shown in the Echo chip); a quiet note that is not on that time grid is kept. Set it by hand if Auto shows none.</li><li><b>Sync:</b> Keep, Fade and Echo time in note values that follow the tempo.</li><li><b>Center:</b> lower it to keep the dry middle natural and clear mostly the wide reverb at the sides.</li></ul><p>Keys: <kbd>Space</kbd> play/stop &nbsp; <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> original/cleaned/removed &nbsp; <kbd>Home</kbd> to start &nbsp; double-click a knob to reset it.</p>',[{t:'Close'}])};
+$('#bGuide').onclick=function(){openDlg('<h2>Guide</h2><ul><li><b>What it does:</b> finds the tails of reverb and delay (and any quiet leftovers) and fades them out, so the mix stays tight with more silence between hits.</li><li><b>Live:</b> the plugin works while you play, with 270 ms of look-ahead.</li><li><b>The display:</b> lavender = original level, mint = cleaned level, pink = what was removed. Each band has its own lane; yellow triangles are hits, orange lines are where a tail starts.</li><li><b>Start here:</b> press <b>Auto</b>. It listens to the audio and sets Tail start, Floor, Keep, Fade and Echo time for it; the changed knobs flash and a line says why. Undo puts your settings back. Then Depth sets how much is removed.</li><li><b>Check it:</b> press 3 (Removed). Hear only what is cut. If you hear notes, back off.</li><li><b>Delays:</b> Echo removes repeats. Echo time on Auto learns the delay time from the song (shown in the Echo chip); a quiet note that is not on that time grid is kept. Set it by hand if Auto shows none.</li><li><b>Sync:</b> Keep, Fade and Echo time in note values that follow the tempo.</li><li><b>Center:</b> lower it to keep the dry middle natural and clear mostly the wide reverb at the sides.</li></ul><p>Keys: <kbd>Space</kbd> play/stop &nbsp; <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> original/cleaned/removed &nbsp; <kbd>Home</kbd> to start &nbsp; double-click a knob to reset it.</p>',[{t:'Close'}])};
 $('#bSet').onclick=function(){openDlg('<h2>Settings</h2><label><input type="checkbox" id="sb"'+(settings.bubbles?' checked':'')+'> Info bubbles</label><label><input type="checkbox" id="sp"'+(settings.power?' checked':'')+'> Power saving (slower display)</label><label>Look <select id="st"><option value="a">A Neon Navy</option><option value="b">B Purple Soda Pop</option><option value="c">C PurrOne</option></select></label>',[{t:'OK',c:'mint',f:function(){settings.bubbles=$('#sb').checked;settings.power=$('#sp').checked;settings.theme=$('#st').value;document.body.dataset.theme=settings.theme;saveSet();draw()}}]);$('#st').value=settings.theme};
 $('#bAbout').onclick=function(){openDlg('<h2>About &amp; Support</h2><p><b>Tail Chaser</b> by Studio 87, version 1 design mockup.</p><p>Licence: AGPL-3.0-or-later. Source: github.com/SpeakingColors/TailChaser</p><p>Your own presets live in the plugin\'s Studio 87 / Tail Chaser / presets folder (Windows: %APPDATA%, macOS: Application Support, Linux: XDG data folder).</p><p>Uninstall: use the uninstaller from the download zip. It leaves your presets unless you tell it to delete them.</p><p><a href="https://ko-fi.com/studio87" target="_blank" rel="noopener" style="display:inline-block;margin:0 14px 0 0;color:var(--mint)">Support on Ko-fi</a><a href="studio87://open?product=TailChaser" data-tip="Opens Studio 87 Gear Updater to check this plugin for updates. Nothing is sent anywhere. If it is not installed, the GitHub page opens instead." style="display:inline-block;margin:0 14px 0 0;color:var(--mint)">Open Studio 87 Gear Updater</a><a href="https://github.com/SpeakingColors/TailChaser" target="_blank" rel="noopener" data-tip="Opens this plugin&#39;s home page on GitHub in your browser. Nothing is sent by the plugin." style="display:inline-block;margin:0 14px 0 0;color:var(--mint)">Open on GitHub</a></p>',[{t:'Close'}])};
 
@@ -495,7 +495,7 @@ function dl(name,blob){var a=document.createElement('a');a.href=URL.createObject
 function wavBlob(L,R,sr){var n=L.length,b=new ArrayBuffer(44+n*8),v=new DataView(b),w=function(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
  w(0,'RIFF');v.setUint32(4,36+n*8,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,3,true);v.setUint16(22,2,true);v.setUint32(24,sr,true);v.setUint32(28,sr*8,true);v.setUint16(32,8,true);v.setUint16(34,32,true);w(36,'data');v.setUint32(40,n*8,true);
  for(var i=0;i<n;i++){v.setFloat32(44+i*8,L[i],true);v.setFloat32(48+i*8,R[i],true)}return new Blob([b],{type:'audio/wav'})}
-$('#bPrint').onclick=function(){openDlg('<h2>Print the result</h2><p><b>Write automation (plugin only):</b> the plugin has a Cut parameter that is your host\'s automation lane. Set the track to Write, press Write in the plugin, play once; the cuts are recorded as automation. Then switch the plugin to Read and it follows that lane, so you can edit the curve by hand. This is how fader-riding plugins do it. Not available in this mockup, and not yet tried in Bitwig or Studio One.</p><p><b>Export now:</b></p>',
+$('#bPrint').onclick=function(){openDlg('<h2>Clean a file</h2><p>The plugin asks for a sound file, or takes one you drop on the window, and writes a cleaned copy next to it. This mockup saves the preview sound:</p>',
  [{t:'Cut curve (CSV)',f:function(){var rows=['time_s,'+der.bands.map(function(b,i){return'band'+(i+1)+'_db'}).join(',')],hop=SR*TC.HOP_MS/1000,nh=der.bands[0].gain.length;for(var i=0;i<nh;i+=1){rows.push((i*TC.HOP_MS/1000).toFixed(3)+','+der.bands.map(function(b){return b.gain[i].toFixed(2)}).join(','))}dl('tail-chaser-cuts.csv',new Blob([rows.join('\n')],{type:'text/csv'}));return false}},
  {t:'Cleaned audio (WAV)',c:'mint',f:function(){dl('tail-chaser-cleaned.wav',wavBlob(out.L,out.R,SR));return false}},{t:'Close'}])};
 

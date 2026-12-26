@@ -1,0 +1,232 @@
+[
+  {
+    "n": 1,
+    "name": "Previous preset",
+    "tip": "Previous preset"
+  },
+  {
+    "n": 2,
+    "name": "Preset list",
+    "tip": "Click to open the preset list."
+  },
+  {
+    "n": 3,
+    "name": "Next preset",
+    "tip": "Next preset"
+  },
+  {
+    "n": 4,
+    "name": "Save",
+    "tip": "Save your settings as a preset. You choose whether to overwrite or save as new."
+  },
+  {
+    "n": 5,
+    "name": "Guide",
+    "tip": "Shows the controls and shortcuts."
+  },
+  {
+    "n": 6,
+    "name": "Settings",
+    "tip": "Info bubbles, colour scheme and drawing speed."
+  },
+  {
+    "n": 7,
+    "name": "About & Support",
+    "tip": "Version, licence, updates and support."
+  },
+  {
+    "n": 8,
+    "name": "Window size",
+    "tip": "Window size: 75, 100, 125, 150, 200 %. Drag the lower right corner for any size. Double click a wood side for 100 %."
+  },
+  {
+    "n": 9,
+    "name": "Rename",
+    "tip": "Rename your preset."
+  },
+  {
+    "n": 10,
+    "name": "Delete",
+    "tip": "Delete your own preset. Factory presets cannot be deleted."
+  },
+  {
+    "n": 11,
+    "name": "Export",
+    "tip": "Show this preset as text you can copy and share."
+  },
+  {
+    "n": 12,
+    "name": "Import",
+    "tip": "Load a preset from copied text."
+  },
+  {
+    "n": 13,
+    "name": "Clip view",
+    "tip": "The last eight seconds of your track. Mint is what stays, pink is what was removed, and the shaded parts are the tails it found. In the dB view you can drag the dashed Floor line."
+  },
+  {
+    "n": 14,
+    "name": "Level meters",
+    "tip": "Input, deepest cut right now, and output, in dB. Click to clear the peak numbers and clip lights."
+  },
+  {
+    "n": 15,
+    "name": "View: Wave",
+    "tip": "Wave: the real waveform, like the clip in your DAW. dB: the level in dB, which makes quiet tails easy to see."
+  },
+  {
+    "n": 16,
+    "name": "Bands",
+    "tip": "One lane per frequency band, and a slider for how much each band is cut."
+  },
+  {
+    "n": 17,
+    "name": "Auto",
+    "tip": "Listens to the last seconds you played and sets Tail start, Floor, Keep, Fade, Echo and Echo time to suit them. A line says why. Undo puts your settings back."
+  },
+  {
+    "n": 18,
+    "name": "Tails",
+    "tip": "How many tails were found in the display."
+  },
+  {
+    "n": 19,
+    "name": "Echo",
+    "tip": "Echo delay time in use: found from the repeats, or set with Echo time. None: no repeat pattern found, so no sound is treated as an echo."
+  },
+  {
+    "n": 20,
+    "name": "Tidied",
+    "tip": "How much of the time there is a cut of 3 dB or more."
+  },
+  {
+    "n": 21,
+    "name": "Deepest cut",
+    "tip": "The deepest cut in the display."
+  },
+  {
+    "n": 22,
+    "name": "Latency",
+    "tip": "The plugin looks ahead to know when the next hit comes. Your DAW moves the other tracks to match, so everything stays in time. It is not meant for playing live through."
+  },
+  {
+    "n": 23,
+    "name": "1 Original",
+    "tip": "Hear the original, untouched."
+  },
+  {
+    "n": 24,
+    "name": "2 Cleaned",
+    "tip": "Hear the cleaned sound."
+  },
+  {
+    "n": 25,
+    "name": "3 Removed",
+    "tip": "Hear only what was removed. If you hear notes in here, turn Depth down or Tail start up."
+  },
+  {
+    "n": 26,
+    "name": "Clean a file...",
+    "tip": "Cleans a whole sound file with these settings and writes a new wav next to it. Your file stays as it is."
+  },
+  {
+    "n": 27,
+    "name": "Sync",
+    "tip": "Keep, Fade and Echo time in note values that follow the tempo of your song."
+  },
+  {
+    "n": 28,
+    "name": "Bands",
+    "tip": "Number of bands. Each band finds and cuts its own tails, so bass can ring while the highs are tidied."
+  },
+  {
+    "n": 29,
+    "name": "X1",
+    "tip": "Where the lowest band ends. Each band follows its own tails, so a long bass note is not cut just because the reverb above it is."
+  },
+  {
+    "n": 30,
+    "name": "X2",
+    "tip": "Border between the middle bands."
+  },
+  {
+    "n": 31,
+    "name": "X3",
+    "tip": "Border between the upper bands."
+  },
+  {
+    "n": 32,
+    "name": "Tail start",
+    "tip": "How far below a hit's peak the body ends and the tail starts. Lower: the tail starts earlier and more is cut. Higher: only the quiet end is touched."
+  },
+  {
+    "n": 33,
+    "name": "Hit sens",
+    "tip": "How much louder a sound must jump to count as a new hit. Lower finds soft hits; higher ignores small bumps."
+  },
+  {
+    "n": 34,
+    "name": "Guard",
+    "tip": "Protects held sounds. A quiet part is only a tail if the level really keeps falling. Raise it if pads or long notes get cut; lower it to cut slow tails."
+  },
+  {
+    "n": 35,
+    "name": "Echo",
+    "tip": "Removes delay repeats. A new sound counts as an echo only if it is this many dB under the last hit and sounds like it. A different sound, like a hi-hat after a snare, is always kept. 0 is off, then repeats count as hits."
+  },
+  {
+    "n": 36,
+    "name": "Echo time",
+    "tip": "Delay time of the echoes. Auto finds it from the repeats. Set it to your delay time, or a note value with Sync on, to be sure."
+  },
+  {
+    "n": 37,
+    "name": "Floor",
+    "tip": "Silence in: anything quieter than this is cut too, tail or not (noise, bleed, room). The lowest setting is off. You can also drag the dashed line in the dB view."
+  },
+  {
+    "n": 38,
+    "name": "Protect",
+    "tip": "After a hit, no tail may start for this long. Keeps the body of the hit safe."
+  },
+  {
+    "n": 39,
+    "name": "Keep",
+    "tip": "How long the tail stays untouched after it starts, before the fade begins. More Keep gives a natural, longer ring."
+  },
+  {
+    "n": 40,
+    "name": "Fade",
+    "tip": "How long the fade down takes. Short is gated and tight. Long is smooth and natural."
+  },
+  {
+    "n": 41,
+    "name": "Depth",
+    "tip": "The most a tail can be turned down. 60 dB is almost silence; 12 dB only tucks the tail back. 0 leaves the sound untouched."
+  },
+  {
+    "n": 42,
+    "name": "Curve",
+    "tip": "Shape of the fade. Plus: most of the drop happens early. Minus: the tail holds on, then drops."
+  },
+  {
+    "n": 43,
+    "name": "Open",
+    "tip": "How fast the sound opens again before the next hit. The plugin knows the next hit is coming, so the hit itself is never cut."
+  },
+  {
+    "n": 44,
+    "name": "Smooth",
+    "tip": "Rounds the corners of every cut so fast cuts do not click. 0 is off."
+  },
+  {
+    "n": 45,
+    "name": "Center",
+    "tip": "How much of the cut hits the middle of the stereo picture. Reverb lives mostly at the sides: lower Center keeps the dry middle natural while the wide tail is still cleared. At 0 % only the sides are cut."
+  },
+  {
+    "n": 46,
+    "name": "Mix",
+    "tip": "Blend of cleaned and original sound. 0 is exactly the original."
+  }
+]

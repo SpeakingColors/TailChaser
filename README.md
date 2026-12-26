@@ -1,25 +1,26 @@
+<p align="center"><img src="packaging/icon/tailchaser-256.png" width="120" alt="Tail Chaser logo"></p>
+
 # Tail Chaser
 
-A free, open source tail cleaner for mixes and tracks (VST3, Linux first). It scans the audio, finds the tails of reverbs, delays and room noise, and fades them out so the mix stays tight with more silence in between the hits. A Mix knob blends back the original, and each of up to four bands is handled on its own so a long bass note is not cut because the reverb above it is.
+Free and open source tail cleaner for Linux, Windows and macOS (VST3 and standalone app) by Studio 87. It finds the tails of reverbs, delays and rooms and fades them out, so the hits stay and the mix gets tighter. No AI.
 
-Status: design mockup v1 and a tested detection core. The plugin itself is not built yet. See ROADMAP.md.
+<p align="center"><img src="docs/screenshot.png" width="900" alt="Tail Chaser window"><br><sub>The real plugin window.</sub></p>
 
-Try the mockup: open `docs/mockup/index.html` in a browser (it plays demo sounds, or load your own file).
+**[Download the latest release](https://github.com/SpeakingColors/TailChaser/releases)** (test builds: measured, not yet tried in many DAWs). [Manual (PDF)](docs/TailChaser-manual.pdf)
 
 ## What it does
+- Finds tails by itself while you play, in 1 to 4 frequency bands. Held notes and new hits are left alone.
+- Auto listens to your track, sets the knobs and says why. Undo puts them back.
+- Removes delay repeats and learns the delay time.
+- Shows the last eight seconds like a clip, with the removed part in pink. Hear only what was removed.
+- Center keeps the dry middle and clears the wide reverb. Keep, Fade and Echo time can follow your tempo.
+- Clean a file: drop a wav, get a cleaned copy.
 
-- Auto: listens to the audio and sets the main knobs for it (with Undo)
-- Finds hits and the tails that follow them, per band
-- Echo guard removes delay repeats: it learns the delay time and only removes repeats that sound like the note and sit on that time grid
-- Sync to tempo for Keep, Fade and Echo time; Center keeps the dry middle and clears the wide reverb
-- Floor adds silence in anywhere below a level
-- Keep, Fade, Depth and Curve shape how the tail is cut; the next hit is never cut
-- Display shows the original level, the cleaned level and what was removed, per band
-- Print: cut curve export (CSV) and cleaned audio; host automation write is planned, see ROADMAP.md
-- Offline, no network, nothing collected
+## Install
+One zip for all systems. Linux: open the `linux` folder and double click `TailChaser-Setup`. Windows: run the `.exe`. macOS: open the `.pkg`. Details, removing and the "unknown publisher" warning: `INSTALL.txt`. Works offline.
 
-## Licence
+## Build
+`cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build` (JUCE is fetched by CMake). `core/` holds the original core in JavaScript; `engine_test` checks that the plugin makes the same cuts. Playable mockup: `docs/mockup/index.html`.
 
-AGPL-3.0-or-later. Fonts under the SIL Open Font License.
-
-This repo does not take issues or pull requests. Support the work: https://ko-fi.com/studio87
+## Privacy and licence
+No telemetry, no network, no data collected. AGPL-3.0-or-later; the logo is not included, see LOGO.txt. Fonts: Barlow Condensed and JetBrains Mono (OFL). Support: https://ko-fi.com/studio87

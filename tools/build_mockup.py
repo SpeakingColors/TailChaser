@@ -20,5 +20,5 @@ def css(inline):
 def build(inline):
     return tpl.replace('/*FONTS*/', css(inline)).replace('/*CORE*/', core)
 open(f'{root}/docs/mockup/index.html','w').write(build(False))
-open(f'{root}/docs/mockups/TailChaser_mockup_{ver}.html','w').write(build(True))
+open(f'{root}/docs/mockups/TailChaser-mockup.html','w').write(build(True))
 print('built', ver)

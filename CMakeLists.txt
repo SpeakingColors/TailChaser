@@ -1,0 +1,41 @@
+cmake_minimum_required(VERSION 3.22)
+project(TailChaser VERSION 0.1.0 LANGUAGES C CXX)
+include(FetchContent)
+FetchContent_Declare(juce GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 8.0.16-security GIT_SHALLOW TRUE)
+FetchContent_MakeAvailable(juce)
+FetchContent_Declare(cat_ui GIT_REPOSITORY https://github.com/SpeakingColors/cat-ui GIT_TAG 1d4a178495bd60867160cf737dfc72992dc78658)
+FetchContent_MakeAvailable(cat_ui)
+
+juce_add_plugin(TailChaser
+    COMPANY_NAME "Studio 87" BUNDLE_ID io.github.speakingcolors.tailchaser PLUGIN_MANUFACTURER_CODE Spco PLUGIN_CODE Tlch
+    FORMATS VST3 Standalone PRODUCT_NAME "Tail Chaser"
+    ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/packaging/icon/tailchaser-512.png" ICON_SMALL "${CMAKE_CURRENT_SOURCE_DIR}/packaging/icon/tailchaser-256.png"
+    IS_SYNTH FALSE NEEDS_MIDI_INPUT FALSE VST3_CATEGORIES Fx Dynamics Restoration COPY_PLUGIN_AFTER_BUILD FALSE)
+juce_add_binary_data(TailData SOURCES assets/fonts/BarlowCondensed-Medium.ttf assets/fonts/BarlowCondensed-SemiBold.ttf assets/fonts/BarlowCondensed-Bold.ttf assets/fonts/JetBrainsMono-Regular.ttf packaging/icon/tailchaser.svg)
+set_target_properties(TailData PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_sources(TailChaser PRIVATE src/Processor.cpp src/Editor.cpp)
+target_include_directories(TailChaser PRIVATE src)
+target_compile_features(TailChaser PUBLIC cxx_std_17)
+target_compile_definitions(TailChaser PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_DISPLAY_SPLASH_SCREEN=0 JUCE_USE_MP3AUDIOFORMAT=1)
+target_link_libraries(TailChaser PRIVATE TailData cat_ui juce::juce_audio_utils juce::juce_dsp PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
+if(MSVC)
+  target_compile_options(TailChaser PUBLIC /utf-8)
+endif()
+
+enable_testing()
+add_executable(engine_test tests/engine_test.cpp)
+target_include_directories(engine_test PRIVATE src tests)
+target_compile_features(engine_test PRIVATE cxx_std_17)
+find_program(NODE node)
+if(NODE)
+  add_custom_command(TARGET engine_test POST_BUILD COMMAND ${NODE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/parity.js ${CMAKE_BINARY_DIR}/parity.bin)
+endif()
+add_test(NAME engine_test COMMAND engine_test ${CMAKE_BINARY_DIR}/parity.bin)
+
+# the real window, drawn to a picture with sound running through it (screenshots, manual, tests)
+juce_add_console_app(window_test PRODUCT_NAME "window_test")
+target_sources(window_test PRIVATE tests/window_test.cpp)
+target_include_directories(window_test PRIVATE $<TARGET_PROPERTY:TailChaser,INCLUDE_DIRECTORIES>)
+target_compile_definitions(window_test PRIVATE $<TARGET_PROPERTY:TailChaser,COMPILE_DEFINITIONS>)
+target_compile_features(window_test PRIVATE cxx_std_17)
+target_link_libraries(window_test PRIVATE TailChaser)

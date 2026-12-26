@@ -1,0 +1,37 @@
+Tail Chaser install, remove and use (works fully offline)
+=====================================================
+
+Windows
+  Run windows\TailChaser-Setup.exe. It installs two things: the VST3 plugin for your DAW
+  (C:\Program Files\Common Files\VST3, fixed location, all users) and the standalone app plus manual
+  (C:\Program Files\Studio 87\Tail Chaser, the folder the installer asks about).
+  Windows may show a blue "unknown publisher" screen because the installer is not signed:
+  click "More info", then "Run anyway".
+  Remove: Settings > Apps > Tail Chaser > Uninstall. It asks if you also want your saved presets deleted
+  (default is No, so they stay).
+
+macOS
+  Open macos\TailChaser-macOS.pkg. It installs the VST3 plugin, the standalone app, the manual and "Uninstall Tail Chaser".
+  The installer is not notarized: if macOS blocks it, open System Settings > Privacy & Security and choose "Open Anyway".
+  Remove: open "Uninstall Tail Chaser" in the Applications folder. It asks if you also want your saved presets deleted
+  (default is Keep).
+
+Linux
+  Extract this zip, open the linux folder and double click TailChaser-Setup, then click Install.
+  It puts the VST3 where your DAW looks for it (also for a DAW installed as a Flatpak, like Bitwig on Bazzite),
+  adds the app to your application menu and needs no password and no internet.
+  If your file manager asks whether to run it, say yes (KDE: "Execute" or "Continue").
+  Update: double click the newer TailChaser-Setup. Or use Studio 87 Gear Updater, which does it for you.
+  Remove: open TailChaser-Setup again and click Remove, or right click Tail Chaser in the application menu > Remove Tail Chaser.
+  The two other files in the linux folder are for Studio 87 Gear Updater and for people who prefer to install by hand:
+  TailChaser-linux-vst3.tar.gz (goes in ~/.vst3) and TailChaser-flatpak-25.08.flatpak (flatpak install --user FILE).
+
+Your saved presets (kept on remove unless you choose to delete them)
+  Windows : %APPDATA%\Studio 87\Tail Chaser
+  macOS   : ~/Library/Application Support/Studio 87/Tail Chaser
+  Linux   : ~/.config/Studio 87/Tail Chaser  (a Flatpak DAW keeps its own copy under ~/.var/app/<DAW id>/config/)
+  To delete them yourself, remove the Studio 87/Tail Chaser folder at that place.
+
+Manual: TailChaser-manual.pdf (every control plus recommendations).
+Checksums: SHA256SUMS.
+Licence: AGPL-3.0-or-later (see LICENSE). Free to use, copy and change.
