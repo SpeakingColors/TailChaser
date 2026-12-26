@@ -1,0 +1,400 @@
+/home/runner/work/TailChaser/TailChaser/src/TailCore.h: In function ‘void tc::deriveBand(const float*, int, const Params&, double, const std::array<const float*, 8>&, const std::vector<int>&, const std::vector<int>* const*, int, int, Scratch&, Band&)’:
+/home/runner/work/TailChaser/TailChaser/src/TailCore.h:69:82: note: at offset 64 into object ‘ds’ of size 32
+   69 |     auto sameSound = [&](const Scratch::Cand& x, const Scratch::Cand& y) { float ds[8]; int n = 0; for (size_t f = 0; f < cmp.size(); ++f) if (x.sh[f] > -30 || y.sh[f] > -30) ds[n++] = std::abs(x.sh[f] - y.sh[f]); if (! n) return false; std::sort(ds, ds + n); return (n % 2 ? ds[n / 2] : .5f * (ds[n / 2 - 1] + ds[n / 2])) <= p.echoMatch; };
+      |                                                                                  ^~
+[ 42%] Building CXX object CMakeFiles/TailChaser.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.cpp.o
+[ 44%] Building CXX object CMakeFiles/TailChaser.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_2.cpp.o
+In file included from /home/runner/work/TailChaser/TailChaser/build/_deps/juce-src/modules/juce_core/system/juce_StandardHeader.h:108,
+                 from /home/runner/work/TailChaser/TailChaser/build/_deps/juce-src/modules/juce_core/juce_core.h:215,
+                 from /home/runner/work/TailChaser/TailChaser/build/_deps/juce-src/modules/juce_graphics/juce_graphics.h:67,
+                 from /home/runner/work/TailChaser/TailChaser/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.h:68,
+                 from /home/runner/work/TailChaser/TailChaser/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.cpp:55:
+/home/runner/work/TailChaser/TailChaser/build/_deps/juce-src/modules/juce_core/system/juce_PlatformDefs.h:292:38: note: ‘#pragma message: This version of JUCE does not use the splash screen, the flag JUCE_DISPLAY_SPLASH_SCREEN is ignored’
+  292 |  #define JUCE_COMPILER_WARNING(msg)  _Pragma (JUCE_STRINGIFY (message (msg)))
+      |                                      ^~~~~~~
+/home/runner/work/TailChaser/TailChaser/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.cpp:61:2: note: in expansion of macro ‘JUCE_COMPILER_WARNING’
+   61 |  JUCE_COMPILER_WARNING ("This version of JUCE does not use the splash screen, the flag JUCE_DISPLAY_SPLASH_SCREEN is ignored")
+      |  ^~~~~~~~~~~~~~~~~~~~~
+[ 45%] Building CXX object CMakeFiles/TailChaser.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_3.cpp.o
+[ 47%] Building CXX object CMakeFiles/TailChaser.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_4.cpp.o
+[ 48%] Building CXX object CMakeFiles/TailChaser.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_5.cpp.o
+[ 50%] Building CXX object CMakeFiles/TailChaser.dir/_deps/juce-src/modules/juce_graphics/juce_graphics.cpp.o
+[ 51%] Building CXX object CMakeFiles/TailChaser.dir/_deps/juce-src/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
+[ 52%] Building C object CMakeFiles/TailChaser.dir/_deps/juce-src/modules/juce_graphics/juce_graphics_Sheenbidi.c.o
+[ 54%] Building CXX object CMakeFiles/TailChaser.dir/_deps/juce-src/modules/juce_events/juce_events.cpp.o
+[ 55%] Building CXX object CMakeFiles/TailChaser.dir/_deps/juce-src/modules/juce_core/juce_core.cpp.o
+[ 57%] Building CXX object CMakeFiles/TailChaser.dir/_deps/juce-src/modules/juce_core/juce_core_CompilationTime.cpp.o
+[ 58%] Building CXX object CMakeFiles/TailChaser.dir/_deps/juce-src/modules/juce_data_structures/juce_data_structures.cpp.o
+[ 60%] Building CXX object CMakeFiles/TailChaser.dir/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.cpp.o
+[ 61%] Building CXX object CMakeFiles/TailChaser.dir/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless_ara.cpp.o
+[ 62%] Building CXX object CMakeFiles/TailChaser.dir/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless_lv2_libs.cpp.o
+[ 64%] Building CXX object CMakeFiles/TailChaser.dir/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.cpp.o
+[ 65%] Building CXX object CMakeFiles/TailChaser.dir/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.cpp.o
+[ 67%] Building CXX object CMakeFiles/TailChaser.dir/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.cpp.o
+[ 68%] Building CXX object CMakeFiles/TailChaser.dir/_deps/juce-src/modules/juce_audio_devices/juce_audio_devices.cpp.o
+[ 70%] Building CXX object CMakeFiles/TailChaser.dir/_deps/juce-src/modules/juce_dsp/juce_dsp.cpp.o
+[ 71%] Linking CXX static library "TailChaser_artefacts/Release/libTail Chaser_SharedCode.a"
+[ 71%] Built target TailChaser
+[ 72%] Building CXX object CMakeFiles/TailChaser_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
+[ 74%] Building CXX object CMakeFiles/TailChaser_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
+[ 77%] Building CXX object CMakeFiles/window_test.dir/tests/window_test.cpp.o
+[ 77%] Building CXX object CMakeFiles/TailChaser_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+<command-line>: warning: ‘JUCE_STANDALONE_APPLICATION’ redefined
+<command-line>: note: this is the location of the previous definition
+[ 78%] Building CXX object CMakeFiles/TailChaser_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+[ 80%] Building CXX object CMakeFiles/TailChaser_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[ 81%] Building CXX object CMakeFiles/TailChaser_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp.o
+[ 82%] Building CXX object CMakeFiles/TailChaser_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[ 84%] Building CXX object CMakeFiles/TailChaser_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[ 85%] Building CXX object CMakeFiles/TailChaser_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[ 90%] Building CXX object CMakeFiles/TailChaser_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp.o
+[ 90%] Building CXX object CMakeFiles/TailChaser_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp.o
+[ 90%] Building CXX object CMakeFiles/TailChaser_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp.o
+[ 91%] Building CXX object CMakeFiles/TailChaser_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[ 92%] Building CXX object CMakeFiles/TailChaser_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[ 94%] Building CXX object CMakeFiles/TailChaser_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp.o
+[ 95%] Building CXX object CMakeFiles/TailChaser_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp.o
+In file included from /home/runner/work/TailChaser/TailChaser/src/LiveEngine.h:4,
+                 from /home/runner/work/TailChaser/TailChaser/src/Processor.h:3,
+                 from /home/runner/work/TailChaser/TailChaser/tests/window_test.cpp:3:
+/home/runner/work/TailChaser/TailChaser/src/TailCore.h: In member function ‘bool tc::Params::operator==(const tc::Params&) const’:
+/home/runner/work/TailChaser/TailChaser/src/TailCore.h:16:98: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   16 |     bool operator== (const Params& o) const { return bands == o.bands && xo == o.xo && tailStart == o.tailStart && keep == o.keep && fade == o.fade && depth == o.depth && curve == o.curve && guard == o.guard && echo == o.echo && floor == o.floor && protect == o.protect && open == o.open && smooth == o.smooth && sens == o.sens && echoTime == o.echoTime && center == o.center && mix == o.mix && amount == o.amount; }
+      |                                                                                        ~~~~~~~~~~^~~~~~~~~~~~~~
+/home/runner/work/TailChaser/TailChaser/src/TailCore.h:16:121: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   16 |     bool operator== (const Params& o) const { return bands == o.bands && xo == o.xo && tailStart == o.tailStart && keep == o.keep && fade == o.fade && depth == o.depth && curve == o.curve && guard == o.guard && echo == o.echo && floor == o.floor && protect == o.protect && open == o.open && smooth == o.smooth && sens == o.sens && echoTime == o.echoTime && center == o.center && mix == o.mix && amount == o.amount; }
+      |                                                                                                                    ~~~~~^~~~~~~~~
+/home/runner/work/TailChaser/TailChaser/src/TailCore.h:16:139: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   16 |     bool operator== (const Params& o) const { return bands == o.bands && xo == o.xo && tailStart == o.tailStart && keep == o.keep && fade == o.fade && depth == o.depth && curve == o.curve && guard == o.guard && echo == o.echo && floor == o.floor && protect == o.protect && open == o.open && smooth == o.smooth && sens == o.sens && echoTime == o.echoTime && center == o.center && mix == o.mix && amount == o.amount; }
+      |                                                                                                                                      ~~~~~^~~~~~~~~
+/home/runner/work/TailChaser/TailChaser/src/TailCore.h:16:158: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   16 |     bool operator== (const Params& o) const { return bands == o.bands && xo == o.xo && tailStart == o.tailStart && keep == o.keep && fade == o.fade && depth == o.depth && curve == o.curve && guard == o.guard && echo == o.echo && floor == o.floor && protect == o.protect && open == o.open && smooth == o.smooth && sens == o.sens && echoTime == o.echoTime && center == o.center && mix == o.mix && amount == o.amount; }
+      |                                                                                                                                                        ~~~~~~^~~~~~~~~~
+/home/runner/work/TailChaser/TailChaser/src/TailCore.h:16:178: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   16 |     bool operator== (const Params& o) const { return bands == o.bands && xo == o.xo && tailStart == o.tailStart && keep == o.keep && fade == o.fade && depth == o.depth && curve == o.curve && guard == o.guard && echo == o.echo && floor == o.floor && protect == o.protect && open == o.open && smooth == o.smooth && sens == o.sens && echoTime == o.echoTime && center == o.center && mix == o.mix && amount == o.amount; }
+      |                                                                                                                                                                            ~~~~~~^~~~~~~~~~
+/home/runner/work/TailChaser/TailChaser/src/TailCore.h:16:198: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   16 |     bool operator== (const Params& o) const { return bands == o.bands && xo == o.xo && tailStart == o.tailStart && keep == o.keep && fade == o.fade && depth == o.depth && curve == o.curve && guard == o.guard && echo == o.echo && floor == o.floor && protect == o.protect && open == o.open && smooth == o.smooth && sens == o.sens && echoTime == o.echoTime && center == o.center && mix == o.mix && amount == o.amount; }
+      |                                                                                                                                                                                                ~~~~~~^~~~~~~~~~
+/home/runner/work/TailChaser/TailChaser/src/TailCore.h:16:217: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   16 |     bool operator== (const Params& o) const { return bands == o.bands && xo == o.xo && tailStart == o.tailStart && keep == o.keep && fade == o.fade && depth == o.depth && curve == o.curve && guard == o.guard && echo == o.echo && floor == o.floor && protect == o.protect && open == o.open && smooth == o.smooth && sens == o.sens && echoTime == o.echoTime && center == o.center && mix == o.mix && amount == o.amount; }
+      |                                                                                                                                                                                                                    ~~~~~^~~~~~~~~
+/home/runner/work/TailChaser/TailChaser/src/TailCore.h:16:236: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   16 |     bool operator== (const Params& o) const { return bands == o.bands && xo == o.xo && tailStart == o.tailStart && keep == o.keep && fade == o.fade && depth == o.depth && curve == o.curve && guard == o.guard && echo == o.echo && floor == o.floor && protect == o.protect && open == o.open && smooth == o.smooth && sens == o.sens && echoTime == o.echoTime && center == o.center && mix == o.mix && amount == o.amount; }
+      |                                                                                                                                                                                                                                      ~~~~~~^~~~~~~~~~
+/home/runner/work/TailChaser/TailChaser/src/TailCore.h:16:258: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   16 |     bool operator== (const Params& o) const { return bands == o.bands && xo == o.xo && tailStart == o.tailStart && keep == o.keep && fade == o.fade && depth == o.depth && curve == o.curve && guard == o.guard && echo == o.echo && floor == o.floor && protect == o.protect && open == o.open && smooth == o.smooth && sens == o.sens && echoTime == o.echoTime && center == o.center && mix == o.mix && amount == o.amount; }
+      |                                                                                                                                                                                                                                                          ~~~~~~~~^~~~~~~~~~~~
+/home/runner/work/TailChaser/TailChaser/src/TailCore.h:16:279: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   16 |     bool operator== (const Params& o) const { return bands == o.bands && xo == o.xo && tailStart == o.tailStart && keep == o.keep && fade == o.fade && depth == o.depth && curve == o.curve && guard == o.guard && echo == o.echo && floor == o.floor && protect == o.protect && open == o.open && smooth == o.smooth && sens == o.sens && echoTime == o.echoTime && center == o.center && mix == o.mix && amount == o.amount; }
+      |                                                                                                                                                                                                                                                                                  ~~~~~^~~~~~~~~
+/home/runner/work/TailChaser/TailChaser/src/TailCore.h:16:299: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   16 |     bool operator== (const Params& o) const { return bands == o.bands && xo == o.xo && tailStart == o.tailStart && keep == o.keep && fade == o.fade && depth == o.depth && curve == o.curve && guard == o.guard && echo == o.echo && floor == o.floor && protect == o.protect && open == o.open && smooth == o.smooth && sens == o.sens && echoTime == o.echoTime && center == o.center && mix == o.mix && amount == o.amount; }
+      |                                                                                                                                                                                                                                                                                                    ~~~~~~~^~~~~~~~~~~
+/home/runner/work/TailChaser/TailChaser/src/TailCore.h:16:319: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   16 |     bool operator== (const Params& o) const { return bands == o.bands && xo == o.xo && tailStart == o.tailStart && keep == o.keep && fade == o.fade && depth == o.depth && curve == o.curve && guard == o.guard && echo == o.echo && floor == o.floor && protect == o.protect && open == o.open && smooth == o.smooth && sens == o.sens && echoTime == o.echoTime && center == o.center && mix == o.mix && amount == o.amount; }
+      |                                                                                                                                                                                                                                                                                                                          ~~~~~^~~~~~~~~
+/home/runner/work/TailChaser/TailChaser/src/TailCore.h:16:341: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   16 |     bool operator== (const Params& o) const { return bands == o.bands && xo == o.xo && tailStart == o.tailStart && keep == o.keep && fade == o.fade && depth == o.depth && curve == o.curve && guard == o.guard && echo == o.echo && floor == o.floor && protect == o.protect && open == o.open && smooth == o.smooth && sens == o.sens && echoTime == o.echoTime && center == o.center && mix == o.mix && amount == o.amount; }
+      |                                                                                                                                                                                                                                                                                                                                            ~~~~~~~~~^~~~~~~~~~~~~
+/home/runner/work/TailChaser/TailChaser/src/TailCore.h:16:365: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   16 |     bool operator== (const Params& o) const { return bands == o.bands && xo == o.xo && tailStart == o.tailStart && keep == o.keep && fade == o.fade && depth == o.depth && curve == o.curve && guard == o.guard && echo == o.echo && floor == o.floor && protect == o.protect && open == o.open && smooth == o.smooth && sens == o.sens && echoTime == o.echoTime && center == o.center && mix == o.mix && amount == o.amount; }
+      |                                                                                                                                                                                                                                                                                                                                                                      ~~~~~~~^~~~~~~~~~~
+/home/runner/work/TailChaser/TailChaser/src/TailCore.h:16:384: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   16 |     bool operator== (const Params& o) const { return bands == o.bands && xo == o.xo && tailStart == o.tailStart && keep == o.keep && fade == o.fade && depth == o.depth && curve == o.curve && guard == o.guard && echo == o.echo && floor == o.floor && protect == o.protect && open == o.open && smooth == o.smooth && sens == o.sens && echoTime == o.echoTime && center == o.center && mix == o.mix && amount == o.amount; }
+      |                                                                                                                                                                                                                                                                                                                                                                                            ~~~~^~~~~~~~
+/home/runner/work/TailChaser/TailChaser/src/TailCore.h: In function ‘void tc::deriveBand(const float*, int, const Params&, double, const std::array<const float*, 8>&, const std::vector<int>&, const std::vector<int>* const*, int, int, Scratch&, Band&)’:
+/home/runner/work/TailChaser/TailChaser/src/TailCore.h:66:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   66 |         if (! C.empty() && a - lastA < 40) continue; lastA = a; Scratch::Cand c { a, a, -1e9, 0, {} }; for (int q = a; q < std::min(N, a + 120); ++q) if (env[q] > c.peak) { c.peak = env[q]; c.ip = q; }
+      |         ^~
+/home/runner/work/TailChaser/TailChaser/src/TailCore.h:66:54: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   66 |         if (! C.empty() && a - lastA < 40) continue; lastA = a; Scratch::Cand c { a, a, -1e9, 0, {} }; for (int q = a; q < std::min(N, a + 120); ++q) if (env[q] > c.peak) { c.peak = env[q]; c.ip = q; }
+      |                                                      ^~~~~
+/home/runner/work/TailChaser/TailChaser/src/TailCore.h:88:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   88 |         for (int t = from; t < b; ++t) if (env[t] <= P - p.tailStart) { t0 = t; break; } if (p.floor > -89) for (int u = from; u < b; ++u) if (env[u] <= p.floor) { if (t0 < 0 || u < t0) { t0 = u; fromFloor = true; } break; } if (t0 < 0) continue;
+      |         ^~~
+/home/runner/work/TailChaser/TailChaser/src/TailCore.h:88:90: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   88 |         for (int t = from; t < b; ++t) if (env[t] <= P - p.tailStart) { t0 = t; break; } if (p.floor > -89) for (int u = from; u < b; ++u) if (env[u] <= p.floor) { if (t0 < 0 || u < t0) { t0 = u; fromFloor = true; } break; } if (t0 < 0) continue;
+      |                                                                                          ^~
+/home/runner/work/TailChaser/TailChaser/src/TailCore.h:102:73: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  102 |     for (int i = std::max(0, want - 8); i < N; ++i) { if (o[(size_t) i] == 0) { bool z = true; for (int k = -sh; k <= sh && z; ++k) { const int j = i + k; if (j >= 0 && j < N && o[(size_t) j] != 0) z = false; } if (z) { g[(size_t) i] = 0; continue; } } double a = 0; for (int k = -sh; k <= sh; ++k) a += o[(size_t) std::clamp(i + k, 0, N - 1)] * (double) (sh + 1 - std::abs(k)); g[(size_t) i] = (float) (a / tot); }
+/home/runner/work/TailChaser/TailChaser/src/TailCore.h:102:193: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  102 |     for (int i = std::max(0, want - 8); i < N; ++i) { if (o[(size_t) i] == 0) { bool z = true; for (int k = -sh; k <= sh && z; ++k) { const int j = i + k; if (j >= 0 && j < N && o[(size_t) j] != 0) z = false; } if (z) { g[(size_t) i] = 0; continue; } } double a = 0; for (int k = -sh; k <= sh; ++k) a += o[(size_t) std::clamp(i + k, 0, N - 1)] * (double) (sh + 1 - std::abs(k)); g[(size_t) i] = (float) (a / tot); }
+/home/runner/work/TailChaser/TailChaser/src/TailCore.h: In function ‘double tc::lin(double)’:
+/home/runner/work/TailChaser/TailChaser/src/TailCore.h:109:42: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  109 | inline double lin(double db) { return db == 0 ? 1 : std::pow(10., db / 20); }
+      |                                       ~~~^~~~
+/home/runner/work/TailChaser/TailChaser/src/TailCore.h: In lambda function:
+/home/runner/work/TailChaser/TailChaser/src/TailCore.h:113:133: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  113 |     for (int b = 0; b < a.nb; ++b) { const auto& g = d[(size_t) b].gain; if (std::all_of(g.begin(), g.end(), [](float v) { return v == 0; })) continue; const auto &bl = a.bandL[(size_t) b], &br = a.bandR[(size_t) b]; for (int i = 0; i < a.n; ++i) { const double db = hopGain(g, (double) i / a.hop); if (db == 0) continue; const size_t s = (size_t) i; const double ds = (lin(db) - 1) * mix, dm = (lin(db * cen) - 1) * mix, m = .5 * (bl[s] + (double) br[s]), q = .5 * (bl[s] - (double) br[s]); oL[s] += (float) (dm * m + ds * q); oR[s] += (float) (dm * m - ds * q); } }
+      |                                                                                                                                   ~~^~~~
+/home/runner/work/TailChaser/TailChaser/src/TailCore.h: In function ‘void tc::render(const Analysis&, const std::vector<Band>&, const Params&, const Buf&, const Buf&, Buf&, Buf&)’:
+/home/runner/work/TailChaser/TailChaser/src/TailCore.h:113:307: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  113 |     for (int b = 0; b < a.nb; ++b) { const auto& g = d[(size_t) b].gain; if (std::all_of(g.begin(), g.end(), [](float v) { return v == 0; })) continue; const auto &bl = a.bandL[(size_t) b], &br = a.bandR[(size_t) b]; for (int i = 0; i < a.n; ++i) { const double db = hopGain(g, (double) i / a.hop); if (db == 0) continue; const size_t s = (size_t) i; const double ds = (lin(db) - 1) * mix, dm = (lin(db * cen) - 1) * mix, m = .5 * (bl[s] + (double) br[s]), q = .5 * (bl[s] - (double) br[s]); oL[s] += (float) (dm * m + ds * q); oR[s] += (float) (dm * m - ds * q); } }
+      |                                                                                                                                                                                                                                                                                                                ~~~^~~~
+/home/runner/work/TailChaser/TailChaser/src/LiveEngine.h: In member function ‘void tc::Live::prepare(double)’:
+/home/runner/work/TailChaser/TailChaser/src/LiveEngine.h:41:46: warning: conversion to ‘std::array<std::vector<float, std::allocator<float> >, 2>::size_type’ {aka ‘long unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+   41 |         for (int c = 0; c < 2; ++c) { inFifo[c].assign((size_t) n, 0); outFifo[c].assign((size_t) n, 0); x[c].assign((size_t) n, 0); tmp[c].assign((size_t) n, 0); dry[c].prepare(smp(kAlign + kAhead), n); for (int s = 0; s < 3; ++s) { zp[c][s].prepare(n, smp(ovX[s])); restDelay[c][s].prepare(smp(ovX[s]), n); } for (int b = 0; b < 4; ++b) { band[c][b].assign((size_t) n, 0); wait[c][b].prepare(smp(kAhead + 5), n); } }
+      |                                              ^
+/home/runner/work/TailChaser/TailChaser/src/LiveEngine.h:41:80: warning: conversion to ‘std::array<std::vector<float, std::allocator<float> >, 2>::size_type’ {aka ‘long unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+   41 |         for (int c = 0; c < 2; ++c) { inFifo[c].assign((size_t) n, 0); outFifo[c].assign((size_t) n, 0); x[c].assign((size_t) n, 0); tmp[c].assign((size_t) n, 0); dry[c].prepare(smp(kAlign + kAhead), n); for (int s = 0; s < 3; ++s) { zp[c][s].prepare(n, smp(ovX[s])); restDelay[c][s].prepare(smp(ovX[s]), n); } for (int b = 0; b < 4; ++b) { band[c][b].assign((size_t) n, 0); wait[c][b].prepare(smp(kAhead + 5), n); } }
+      |                                                                                ^
+/home/runner/work/TailChaser/TailChaser/src/LiveEngine.h:41:108: warning: conversion to ‘std::array<std::vector<float, std::allocator<float> >, 2>::size_type’ {aka ‘long unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+   41 |         for (int c = 0; c < 2; ++c) { inFifo[c].assign((size_t) n, 0); outFifo[c].assign((size_t) n, 0); x[c].assign((size_t) n, 0); tmp[c].assign((size_t) n, 0); dry[c].prepare(smp(kAlign + kAhead), n); for (int s = 0; s < 3; ++s) { zp[c][s].prepare(n, smp(ovX[s])); restDelay[c][s].prepare(smp(ovX[s]), n); } for (int b = 0; b < 4; ++b) { band[c][b].assign((size_t) n, 0); wait[c][b].prepare(smp(kAhead + 5), n); } }
+      |                                                                                                            ^
+/home/runner/work/TailChaser/TailChaser/src/LiveEngine.h:41:138: warning: conversion to ‘std::array<std::vector<float, std::allocator<float> >, 2>::size_type’ {aka ‘long unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+   41 |         for (int c = 0; c < 2; ++c) { inFifo[c].assign((size_t) n, 0); outFifo[c].assign((size_t) n, 0); x[c].assign((size_t) n, 0); tmp[c].assign((size_t) n, 0); dry[c].prepare(smp(kAlign + kAhead), n); for (int s = 0; s < 3; ++s) { zp[c][s].prepare(n, smp(ovX[s])); restDelay[c][s].prepare(smp(ovX[s]), n); } for (int b = 0; b < 4; ++b) { band[c][b].assign((size_t) n, 0); wait[c][b].prepare(smp(kAhead + 5), n); } }
+      |                                                                                                                                          ^
+/home/runner/work/TailChaser/TailChaser/src/LiveEngine.h: In member function ‘void tc::Live::setBands(int, const std::array<double, 3>&)’:
+/home/runner/work/TailChaser/TailChaser/src/LiveEngine.h:50:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   50 |         for (int c = 0; c < 2; ++c) for (int s = 0; s < 3; ++s) zp[c][s].c = Bq::make(true, xo[(size_t) s], sr); static constexpr int ovX[3] = { 40, 9, 4 }; int acc = 0;
+      |         ^~~
+/home/runner/work/TailChaser/TailChaser/src/LiveEngine.h:50:114: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   50 |         for (int c = 0; c < 2; ++c) for (int s = 0; s < 3; ++s) zp[c][s].c = Bq::make(true, xo[(size_t) s], sr); static constexpr int ovX[3] = { 40, 9, 4 }; int acc = 0;
+      |                                                                                                                  ^~~~~~
+/home/runner/work/TailChaser/TailChaser/src/LiveEngine.h: In member function ‘void tc::Live::block()’:
+/home/runner/work/TailChaser/TailChaser/src/LiveEngine.h:55:319: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   55 |         const bool other = next.bands != cur.bands || next.xo != cur.xo; if (other && wet <= 0) { cur = next; setBands(cur.bands, cur.xo); hold = (kAlign + kAhead) / kBlock + 2; } else { const auto b = cur.bands; const auto xo = cur.xo; cur = next; cur.bands = b; cur.xo = xo; } const double sens = cur.sens; if (sens != lastSens) { lastSens = sens; again = true; }
+      |                                                                                                                                                                                                                                                                                                                          ~~~~~^~~~~~~~~~~
+/home/runner/work/TailChaser/TailChaser/src/LiveEngine.h:59:27: warning: conversion to ‘std::array<std::vector<float, std::allocator<float> >, 2>::size_type’ {aka ‘long unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+   59 |             std::memcpy(x[c].data(), inFifo[c].data(), sizeof(float) * (size_t) n); std::memcpy(tmp[c].data(), x[c].data(), sizeof(float) * (size_t) n);
+      |                           ^
+/home/runner/work/TailChaser/TailChaser/src/LiveEngine.h:59:45: warning: conversion to ‘std::array<std::vector<float, std::allocator<float> >, 2>::size_type’ {aka ‘long unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+   59 |             std::memcpy(x[c].data(), inFifo[c].data(), sizeof(float) * (size_t) n); std::memcpy(tmp[c].data(), x[c].data(), sizeof(float) * (size_t) n);
+      |                                             ^
+/home/runner/work/TailChaser/TailChaser/src/LiveEngine.h:59:101: warning: conversion to ‘std::array<std::vector<float, std::allocator<float> >, 2>::size_type’ {aka ‘long unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+   59 |             std::memcpy(x[c].data(), inFifo[c].data(), sizeof(float) * (size_t) n); std::memcpy(tmp[c].data(), x[c].data(), sizeof(float) * (size_t) n);
+      |                                                                                                     ^
+/home/runner/work/TailChaser/TailChaser/src/LiveEngine.h:59:114: warning: conversion to ‘std::array<std::vector<float, std::allocator<float> >, 2>::size_type’ {aka ‘long unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+   59 |             std::memcpy(x[c].data(), inFifo[c].data(), sizeof(float) * (size_t) n); std::memcpy(tmp[c].data(), x[c].data(), sizeof(float) * (size_t) n);
+      |                                                                                                                  ^
+/home/runner/work/TailChaser/TailChaser/src/LiveEngine.h:60:79: warning: conversion to ‘std::array<std::vector<float, std::allocator<float> >, 2>::size_type’ {aka ‘long unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+   60 |             for (int b = 0; b < nb; ++b) { if (b < nb - 1) { zp[c][b].run(tmp[c].data(), band[c][b].data()); restDelay[c][b].run(tmp[c].data(), tmp[c].data(), n); for (int i = 0; i < n; ++i) tmp[c][(size_t) i] -= band[c][b][(size_t) i]; } else std::memcpy(band[c][b].data(), tmp[c].data(), sizeof(float) * (size_t) n); pad[c][b].run(band[c][b].data(), band[c][b].data(), n); }
+      |                                                                               ^
+/home/runner/work/TailChaser/TailChaser/src/LiveEngine.h:60:134: warning: conversion to ‘std::array<std::vector<float, std::allocator<float> >, 2>::size_type’ {aka ‘long unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+   60 |             for (int b = 0; b < nb; ++b) { if (b < nb - 1) { zp[c][b].run(tmp[c].data(), band[c][b].data()); restDelay[c][b].run(tmp[c].data(), tmp[c].data(), n); for (int i = 0; i < n; ++i) tmp[c][(size_t) i] -= band[c][b][(size_t) i]; } else std::memcpy(band[c][b].data(), tmp[c].data(), sizeof(float) * (size_t) n); pad[c][b].run(band[c][b].data(), band[c][b].data(), n); }
+      |                                                                                                                                      ^
+/home/runner/work/TailChaser/TailChaser/src/LiveEngine.h:60:149: warning: conversion to ‘std::array<std::vector<float, std::allocator<float> >, 2>::size_type’ {aka ‘long unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+   60 |             for (int b = 0; b < nb; ++b) { if (b < nb - 1) { zp[c][b].run(tmp[c].data(), band[c][b].data()); restDelay[c][b].run(tmp[c].data(), tmp[c].data(), n); for (int i = 0; i < n; ++i) tmp[c][(size_t) i] -= band[c][b][(size_t) i]; } else std::memcpy(band[c][b].data(), tmp[c].data(), sizeof(float) * (size_t) n); pad[c][b].run(band[c][b].data(), band[c][b].data(), n); }
+      |                                                                                                                                                     ^
+/home/runner/work/TailChaser/TailChaser/src/LiveEngine.h:60:196: warning: conversion to ‘std::array<std::vector<float, std::allocator<float> >, 2>::size_type’ {aka ‘long unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+   60 |             for (int b = 0; b < nb; ++b) { if (b < nb - 1) { zp[c][b].run(tmp[c].data(), band[c][b].data()); restDelay[c][b].run(tmp[c].data(), tmp[c].data(), n); for (int i = 0; i < n; ++i) tmp[c][(size_t) i] -= band[c][b][(size_t) i]; } else std::memcpy(band[c][b].data(), tmp[c].data(), sizeof(float) * (size_t) n); pad[c][b].run(band[c][b].data(), band[c][b].data(), n); }
+      |                                                                                                                                                                                                    ^
+/home/runner/work/TailChaser/TailChaser/src/LiveEngine.h:60:280: warning: conversion to ‘std::array<std::vector<float, std::allocator<float> >, 2>::size_type’ {aka ‘long unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+   60 |             for (int b = 0; b < nb; ++b) { if (b < nb - 1) { zp[c][b].run(tmp[c].data(), band[c][b].data()); restDelay[c][b].run(tmp[c].data(), tmp[c].data(), n); for (int i = 0; i < n; ++i) tmp[c][(size_t) i] -= band[c][b][(size_t) i]; } else std::memcpy(band[c][b].data(), tmp[c].data(), sizeof(float) * (size_t) n); pad[c][b].run(band[c][b].data(), band[c][b].data(), n); }
+      |                                                                                                                                                                                                                                                                                        ^
+/home/runner/work/TailChaser/TailChaser/src/LiveEngine.h:62:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   62 |         for (int i = 0; i < n; ++i) mono[(size_t) i] = .5f * (x[0][(size_t) i] + x[1][(size_t) i]); auto push = [](Buf& a) { std::memmove(a.data(), a.data() + kBlock, sizeof(float) * (size_t) (kSpan - kBlock)); return a.data() + kSpan - kBlock; };
+      |         ^~~
+/home/runner/work/TailChaser/TailChaser/src/LiveEngine.h:62:101: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   62 |         for (int i = 0; i < n; ++i) mono[(size_t) i] = .5f * (x[0][(size_t) i] + x[1][(size_t) i]); auto push = [](Buf& a) { std::memmove(a.data(), a.data() + kBlock, sizeof(float) * (size_t) (kSpan - kBlock)); return a.data() + kSpan - kBlock; };
+      |                                                                                                     ^~~~
+/home/runner/work/TailChaser/TailChaser/src/LiveEngine.h:69:217: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   69 |             const double a = lin(prevG[b]), d = a - lin(G[(size_t) want]); for (int h = 0; h <= kBlock; ++h) { const double w = h < 10 ? .5 + .5 * std::cos(kPi * h / 10) : 0; const double v = std::abs(d) < 1e-5 || w == 0 ? G[(size_t) (want + h)] : 20 * std::log10(std::max(1e-6, lin(G[(size_t) (want + h)]) * (1 - w) + a * w)); g[(size_t) b][(size_t) h] = (float) v; } prevG[b] = g[(size_t) b][kBlock];
+      |                                                                                                                                                                                                                       ~~^~~~
+/home/runner/work/TailChaser/TailChaser/src/LiveEngine.h:72:98: warning: conversion to ‘std::array<std::vector<float, std::allocator<float> >, 2>::size_type’ {aka ‘long unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+   72 |         again = false; echoMs = (float) em; tails = nt; for (int c = 0; c < 2; ++c) dry[c].run(x[c].data(), x[c].data(), n);
+      |                                                                                                  ^
+/home/runner/work/TailChaser/TailChaser/src/LiveEngine.h:72:111: warning: conversion to ‘std::array<std::vector<float, std::allocator<float> >, 2>::size_type’ {aka ‘long unsigned int’} from ‘int’ may change the sign of the result [-Wsign-conversion]
+   72 |         again = false; echoMs = (float) em; tails = nt; for (int c = 0; c < 2; ++c) dry[c].run(x[c].data(), x[c].data(), n);
+      |                                                                                                               ^
+/home/runner/work/TailChaser/TailChaser/src/LiveEngine.h:76:101: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   76 |             const double g0 = g[(size_t) b][(size_t) h], g1 = g[(size_t) b][(size_t) h + 1]; if (g0 == 0 && g1 == 0) continue;
+      |                                                                                                  ~~~^~~~
+/home/runner/work/TailChaser/TailChaser/src/LiveEngine.h:76:112: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   76 |             const double g0 = g[(size_t) b][(size_t) h], g1 = g[(size_t) b][(size_t) h + 1]; if (g0 == 0 && g1 == 0) continue;
+      |                                                                                                             ~~~^~~~
+/home/runner/work/TailChaser/TailChaser/src/LiveEngine.h:84:215: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   84 |         const Listen l = listen; const float a0 = lisO, b0 = lisC; const float a1 = l == Original ? 1.f : l == Removed ? 1.f : 0.f, b1 = l == Cleaned ? 1.f : l == Removed ? -1.f : 0.f; lisO = a1; lisC = b1; if (a0 != 0 || a1 != 0 || b0 != 1 || b1 != 1) for (int i = 0; i < n; ++i) { const size_t s = (size_t) i; const float t = (float) i / (float) n, a = a0 + (a1 - a0) * t, b = b0 + (b1 - b0) * t; oL[s] = a * x[0][s] + b * oL[s]; oR[s] = a * x[1][s] + b * oR[s]; }
+      |                                                                                                                                                                                                                    ~~~^~~~
+/home/runner/work/TailChaser/TailChaser/src/LiveEngine.h:84:226: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   84 |         const Listen l = listen; const float a0 = lisO, b0 = lisC; const float a1 = l == Original ? 1.f : l == Removed ? 1.f : 0.f, b1 = l == Cleaned ? 1.f : l == Removed ? -1.f : 0.f; lisO = a1; lisC = b1; if (a0 != 0 || a1 != 0 || b0 != 1 || b1 != 1) for (int i = 0; i < n; ++i) { const size_t s = (size_t) i; const float t = (float) i / (float) n, a = a0 + (a1 - a0) * t, b = b0 + (b1 - b0) * t; oL[s] = a * x[0][s] + b * oL[s]; oR[s] = a * x[1][s] + b * oR[s]; }
+      |                                                                                                                                                                                                                               ~~~^~~~
+/home/runner/work/TailChaser/TailChaser/src/LiveEngine.h:84:237: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   84 |         const Listen l = listen; const float a0 = lisO, b0 = lisC; const float a1 = l == Original ? 1.f : l == Removed ? 1.f : 0.f, b1 = l == Cleaned ? 1.f : l == Removed ? -1.f : 0.f; lisO = a1; lisC = b1; if (a0 != 0 || a1 != 0 || b0 != 1 || b1 != 1) for (int i = 0; i < n; ++i) { const size_t s = (size_t) i; const float t = (float) i / (float) n, a = a0 + (a1 - a0) * t, b = b0 + (b1 - b0) * t; oL[s] = a * x[0][s] + b * oL[s]; oR[s] = a * x[1][s] + b * oR[s]; }
+      |                                                                                                                                                                                                                                          ~~~^~~~
+/home/runner/work/TailChaser/TailChaser/src/LiveEngine.h:84:248: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   84 |         const Listen l = listen; const float a0 = lisO, b0 = lisC; const float a1 = l == Original ? 1.f : l == Removed ? 1.f : 0.f, b1 = l == Cleaned ? 1.f : l == Removed ? -1.f : 0.f; lisO = a1; lisC = b1; if (a0 != 0 || a1 != 0 || b0 != 1 || b1 != 1) for (int i = 0; i < n; ++i) { const size_t s = (size_t) i; const float t = (float) i / (float) n, a = a0 + (a1 - a0) * t, b = b0 + (b1 - b0) * t; oL[s] = a * x[0][s] + b * oL[s]; oR[s] = a * x[1][s] + b * oR[s]; }
+      |                                                                                                                                                                                                                                                     ~~~^~~~
+In file included from /home/runner/work/TailChaser/TailChaser/src/Processor.h:4:
+/home/runner/work/TailChaser/TailChaser/src/kit/Kit.h: In member function ‘virtual void kit::ValueCtl::mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails&)’:
+/home/runner/work/TailChaser/TailChaser/src/kit/Kit.h:80:139: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   80 |     void mouseWheelMove(const juce::MouseEvent& e, const juce::MouseWheelDetails& w) override { if (isEnabled() && ! dragging && w.deltaY != 0) nudge((w.deltaY > 0 ? 1.f : -1.f) * (e.mods.isShiftDown() ? .004f : .02f)); }
+      |                                                                                                                                  ~~~~~~~~~^~~~
+/home/runner/work/TailChaser/TailChaser/src/kit/Kit.h: In member function ‘virtual void kit::Dialog::paint(juce::Graphics&)’:
+/home/runner/work/TailChaser/TailChaser/src/kit/Kit.h:222:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  222 |             if (i.text.isEmpty()) continue; g.setColour(L.tx);
+      |             ^~
+/home/runner/work/TailChaser/TailChaser/src/kit/Kit.h:222:45: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  222 |             if (i.text.isEmpty()) continue; g.setColour(L.tx);
+      |                                             ^
+/home/runner/work/TailChaser/TailChaser/src/kit/Kit.h: In member function ‘virtual void kit::Drop::mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails&)’:
+/home/runner/work/TailChaser/TailChaser/src/kit/Kit.h:277:108: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  277 |     void mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails& w) override { if (w.deltaY != 0) { const int to = juce::jlimit(0, names.size() - 1, cur + (w.deltaY > 0 ? 1 : -1)); if (to != cur) at.setValueAsCompleteGesture((float) to); } }
+      |                                                                                                   ~~~~~~~~~^~~~
+/home/runner/work/TailChaser/TailChaser/src/kit/Kit.h: In member function ‘void kit::Presets::load(int)’:
+/home/runner/work/TailChaser/TailChaser/src/kit/Kit.h:308:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  308 |         if (list.empty()) return; const int n = (int) list.size(); i = ((i % n) + n) % n; const auto p = list[(size_t) i];
+      |         ^~
+/home/runner/work/TailChaser/TailChaser/src/kit/Kit.h:308:35: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  308 |         if (list.empty()) return; const int n = (int) list.size(); i = ((i % n) + n) % n; const auto p = list[(size_t) i];
+      |                                   ^~~~~
+/home/runner/work/TailChaser/TailChaser/src/kit/Kit.h:309:267: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  309 |         for (auto& k : ids) if (auto* q = st.getParameter(k)) { const auto it = p.v.find(k); const float to = it != p.v.end() ? q->getNormalisableRange().convertTo0to1(q->getNormalisableRange().snapToLegalValue(it->second)) : q->getDefaultValue(); if (q->getValue() != to) { q->beginChangeGesture(); q->setValueNotifyingHost(to); q->endChangeGesture(); } }
+      |                                                                                                                                                                                                                                                             ~~~~~~~~~~~~~~^~~~~
+/home/runner/work/TailChaser/TailChaser/src/kit/Kit.h:310:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  310 |         if (setExtra) setExtra(p.extra); setCurrent(p.name, p.user);
+      |         ^~
+/home/runner/work/TailChaser/TailChaser/src/kit/Kit.h:310:42: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  310 |         if (setExtra) setExtra(p.extra); setCurrent(p.name, p.user);
+      |                                          ^~~~~~~~~~
+/home/runner/work/TailChaser/TailChaser/src/kit/Kit.h: In member function ‘bool kit::Presets::parse(const juce::String&, P&) const’:
+/home/runner/work/TailChaser/TailChaser/src/kit/Kit.h:323:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+  323 |         for (auto& k : ids) if (auto* q = st.getParameter(k)) if (o->hasProperty(k)) { const auto q0 = o->getProperty(k); const double x = q0; if ((q0.isDouble() || q0.isInt() || q0.isInt64()) && std::isfinite(x)) { out.v[k] = q->getNormalisableRange().snapToLegalValue(q->getNormalisableRange().getRange().clipValue((float) x)); ++n; } } return n > 0;
+      |         ^~~
+/home/runner/work/TailChaser/TailChaser/src/kit/Kit.h:323:340: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+  323 |         for (auto& k : ids) if (auto* q = st.getParameter(k)) if (o->hasProperty(k)) { const auto q0 = o->getProperty(k); const double x = q0; if ((q0.isDouble() || q0.isInt() || q0.isInt64()) && std::isfinite(x)) { out.v[k] = q->getNormalisableRange().snapToLegalValue(q->getNormalisableRange().getRange().clipValue((float) x)); ++n; } } return n > 0;
+      |                                                                                                                                                                                                                                                                                                                                                    ^~~~~~
+In file included from /home/runner/work/TailChaser/TailChaser/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
+                 from /home/runner/work/TailChaser/TailChaser/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
+                 from /home/runner/work/TailChaser/TailChaser/build/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.h:69,
+                 from /home/runner/work/TailChaser/TailChaser/src/Processor.h:2:
+/home/runner/work/TailChaser/TailChaser/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h: At global scope:
+/home/runner/work/TailChaser/TailChaser/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:316:18: warning: ‘virtual void juce::AudioProcessor::processBlockBypassed(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  316 |     virtual void processBlockBypassed (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~~~~~~~~~
+/home/runner/work/TailChaser/TailChaser/src/Processor.h:10:182: note:   by ‘virtual void TailProcessor::processBlockBypassed(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   10 |     void prepareToPlay(double, int) override; void releaseResources() override {} void processBlock(juce::AudioBuffer<float>& b, juce::MidiBuffer&) override { run(b, false); } void processBlockBypassed(juce::AudioBuffer<float>& b, juce::MidiBuffer&) override { run(b, true); }
+      |                                                                                                                                                                                      ^~~~~~~~~~~~~~~~~~~~
+/home/runner/work/TailChaser/TailChaser/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+/home/runner/work/TailChaser/TailChaser/src/Processor.h:10:88: note:   by ‘virtual void TailProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   10 |     void prepareToPlay(double, int) override; void releaseResources() override {} void processBlock(juce::AudioBuffer<float>& b, juce::MidiBuffer&) override { run(b, false); } void processBlockBypassed(juce::AudioBuffer<float>& b, juce::MidiBuffer&) override { run(b, true); }
+      |                                                                                        ^~~~~~~~~~~~
+In file included from /home/runner/work/TailChaser/TailChaser/src/Views.h:2,
+                 from /home/runner/work/TailChaser/TailChaser/src/Editor.h:2,
+                 from /home/runner/work/TailChaser/TailChaser/tests/window_test.cpp:4:
+/home/runner/work/TailChaser/TailChaser/src/Controls.h: In function ‘juce::String ctl::show(const Def&, float)’:
+/home/runner/work/TailChaser/TailChaser/src/Controls.h:25:250: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   25 | inline String show(const Def& d, float v) { const String id(d.id); if (id == "echoTime" && v < 1) return "Auto"; if (id == "echo" && v <= .05f) return "off"; if (id == "floor" && v <= -89.5f) return "off"; const bool fine = d.max - d.min <= 30 && v != std::round(v); return (fine ? String(v, 1) : String(juce::roundToInt(v))) + d.unit; }
+      |                                                                                                                                                                                                                                                        ~~^~~~~~~~~~~~~~~~
+In file included from /home/runner/work/TailChaser/TailChaser/src/Views.h:4:
+/home/runner/work/TailChaser/TailChaser/src/kit/Shell.h: In constructor ‘kit::Shell::Shell(kit::Product, kit::Presets&)’:
+/home/runner/work/TailChaser/TailChaser/src/kit/Shell.h:23:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   23 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true;
+      |         ^~~
+/home/runner/work/TailChaser/TailChaser/src/kit/Shell.h:23:112: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   23 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true;
+      |                                                                                                                ^~
+/home/runner/work/TailChaser/TailChaser/src/kit/Shell.h: In member function ‘virtual void kit::Shell::paint(juce::Graphics&)’:
+/home/runner/work/TailChaser/TailChaser/src/kit/Shell.h:40:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   40 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
+      |         ^~
+/home/runner/work/TailChaser/TailChaser/src/kit/Shell.h:40:106: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   40 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
+      |                                                                                                          ^~~~~
+/home/runner/work/TailChaser/TailChaser/src/Views.h: In member function ‘virtual void ClipView::paint(juce::Graphics&)’:
+/home/runner/work/TailChaser/TailChaser/src/Views.h:23:19: warning: declaration of ‘cursor’ shadows a member of ‘ClipView’ [-Wshadow]
+   23 |         const int cursor = (int) (f.at % Hist::N); const float cx = X0 + (float) cursor / Hist::N * (float) W; const auto gap = [&](int i) { const int d = i - cursor; return f.at < Hist::N ? i >= cursor : d >= 0 && d < 60; };
+      |                   ^~~~~~
+In file included from /home/runner/work/TailChaser/TailChaser/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.h:205,
+                 from /home/runner/work/TailChaser/TailChaser/build/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.h:66:
+/home/runner/work/TailChaser/TailChaser/build/_deps/juce-src/modules/juce_gui_basics/components/juce_Component.h:2663:17: note: shadowed declaration is here
+ 2663 |     MouseCursor cursor;
+      |                 ^~~~~~
+/home/runner/work/TailChaser/TailChaser/src/Views.h: In constructor ‘Chip::Chip(kit::Ui&, const juce::String&, const juce::String&)’:
+/home/runner/work/TailChaser/TailChaser/src/Views.h:89:14: warning: ‘Chip::ui’ will be initialized after [-Wreorder]
+   89 |     kit::Ui& ui;
+      |              ^~
+/home/runner/work/TailChaser/TailChaser/src/Views.h:86:116: warning:   ‘juce::String Chip::name’ [-Wreorder]
+   86 |     Chip(kit::Ui& u, const String& n, const String& tip) : ui(u), name(n) { setTitle(n); setTooltip(tip); } String name, val; int fit() const { return juce::roundToInt(juce::GlyphArrangement::getStringWidth(kit::fMono(12), name + " " + val)) + 18; } void set(const String& v) { if (v != val) { val = v; repaint(); } }
+      |                                                                                                                    ^~~~
+/home/runner/work/TailChaser/TailChaser/src/Views.h:86:5: warning:   when initialized here [-Wreorder]
+   86 |     Chip(kit::Ui& u, const String& n, const String& tip) : ui(u), name(n) { setTitle(n); setTooltip(tip); } String name, val; int fit() const { return juce::roundToInt(juce::GlyphArrangement::getStringWidth(kit::fMono(12), name + " " + val)) + 18; } void set(const String& v) { if (v != val) { val = v; repaint(); } }
+      |     ^~~~
+In file included from /home/runner/work/TailChaser/TailChaser/tests/window_test.cpp:5:
+/home/runner/work/TailChaser/TailChaser/tests/kit_tour.h: In lambda function:
+/home/runner/work/TailChaser/TailChaser/tests/kit_tour.h:13:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   13 |             if (! k->isVisible() || dynamic_cast<juce::TooltipWindow*>(k)) continue; auto* t = dynamic_cast<juce::TooltipClient*>(k); const auto tip = t ? t->getTooltip() : String(); auto title = k->getTitle(); if (title.isEmpty()) if (auto* nm = dynamic_cast<Tipped*>(k)) title = nm->getName(); const bool seg = dynamic_cast<Seg*>(k) != nullptr;
+      |             ^~
+/home/runner/work/TailChaser/TailChaser/tests/kit_tour.h:13:86: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   13 |             if (! k->isVisible() || dynamic_cast<juce::TooltipWindow*>(k)) continue; auto* t = dynamic_cast<juce::TooltipClient*>(k); const auto tip = t ? t->getTooltip() : String(); auto title = k->getTitle(); if (title.isEmpty()) if (auto* nm = dynamic_cast<Tipped*>(k)) title = nm->getName(); const bool seg = dynamic_cast<Seg*>(k) != nullptr;
+      |                                                                                      ^~~~
+/home/runner/work/TailChaser/TailChaser/tests/window_test.cpp: In member function ‘virtual void Run::timerCallback()’:
+/home/runner/work/TailChaser/TailChaser/tests/window_test.cpp:23:101: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   23 |         if (s == 34) { const float before = get("tailStart"); click("Auto"); check(get("tailStart") != before, "Auto set Tail start to " + juce::String(get("tailStart"), 0) + " dB, Keep " + juce::String(get("keep"), 0) + ", Fade " + juce::String(get("fade"), 0) + " ms"); play(.3); } if (s == 36) shot("auto"); if (s == 37) { click("Undo"); check(get("tailStart") == 18 && get("keep") == 60 && get("fade") == 150, "Undo puts the settings back"); }
+      |                                                                                    ~~~~~~~~~~~~~~~~~^~~~~~~~~
+/home/runner/work/TailChaser/TailChaser/tests/window_test.cpp:23:365: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   23 |         if (s == 34) { const float before = get("tailStart"); click("Auto"); check(get("tailStart") != before, "Auto set Tail start to " + juce::String(get("tailStart"), 0) + " dB, Keep " + juce::String(get("keep"), 0) + ", Fade " + juce::String(get("fade"), 0) + " ms"); play(.3); } if (s == 36) shot("auto"); if (s == 37) { click("Undo"); check(get("tailStart") == 18 && get("keep") == 60 && get("fade") == 150, "Undo puts the settings back"); }
+      |                                                                                                                                                                                                                                                                                                                                                            ~~~~~~~~~~~~~~~~~^~~~~
+/home/runner/work/TailChaser/TailChaser/tests/window_test.cpp:23:386: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   23 |         if (s == 34) { const float before = get("tailStart"); click("Auto"); check(get("tailStart") != before, "Auto set Tail start to " + juce::String(get("tailStart"), 0) + " dB, Keep " + juce::String(get("keep"), 0) + ", Fade " + juce::String(get("fade"), 0) + " ms"); play(.3); } if (s == 36) shot("auto"); if (s == 37) { click("Undo"); check(get("tailStart") == 18 && get("keep") == 60 && get("fade") == 150, "Undo puts the settings back"); }
+      |                                                                                                                                                                                                                                                                                                                                                                                      ~~~~~~~~~~~~^~~~~
+/home/runner/work/TailChaser/TailChaser/tests/window_test.cpp:23:407: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   23 |         if (s == 34) { const float before = get("tailStart"); click("Auto"); check(get("tailStart") != before, "Auto set Tail start to " + juce::String(get("tailStart"), 0) + " dB, Keep " + juce::String(get("keep"), 0) + ", Fade " + juce::String(get("fade"), 0) + " ms"); play(.3); } if (s == 36) shot("auto"); if (s == 37) { click("Undo"); check(get("tailStart") == 18 && get("keep") == 60 && get("fade") == 150, "Undo puts the settings back"); }
+      |                                                                                                                                                                                                                                                                                                                                                                                                           ~~~~~~~~~~~~^~~~~~
+/home/runner/work/TailChaser/TailChaser/tests/window_test.cpp:28:63: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   28 |             click("1 Original"); play(1.5); check(wrong(1, 0) == 0, "Original is the untouched sound, bit for bit"); click("2 Cleaned"); set("depth", 0); play(1.5); check(wrong(1, 0) == 0, "Depth 0 is bit for bit the original"); set("depth", 60); set("mix", 0); play(1.5); check(wrong(1, 0) == 0, "Mix 0 is bit for bit the original"); set("mix", 100);
+      |                                                   ~~~~~~~~~~~~^~~~
+/home/runner/work/TailChaser/TailChaser/tests/window_test.cpp:28:184: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   28 |             click("1 Original"); play(1.5); check(wrong(1, 0) == 0, "Original is the untouched sound, bit for bit"); click("2 Cleaned"); set("depth", 0); play(1.5); check(wrong(1, 0) == 0, "Depth 0 is bit for bit the original"); set("depth", 60); set("mix", 0); play(1.5); check(wrong(1, 0) == 0, "Mix 0 is bit for bit the original"); set("mix", 100);
+      |                                                                                                                                                                            ~~~~~~~~~~~~^~~~
+/home/runner/work/TailChaser/TailChaser/tests/window_test.cpp:28:292: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   28 |             click("1 Original"); play(1.5); check(wrong(1, 0) == 0, "Original is the untouched sound, bit for bit"); click("2 Cleaned"); set("depth", 0); play(1.5); check(wrong(1, 0) == 0, "Depth 0 is bit for bit the original"); set("depth", 60); set("mix", 0); play(1.5); check(wrong(1, 0) == 0, "Mix 0 is bit for bit the original"); set("mix", 100);
+      |                                                                                                                                                                                                                                                                                        ~~~~~~~~~~~~^~~~
+/home/runner/work/TailChaser/TailChaser/tests/window_test.cpp:29:98: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   29 |             p.apvts.getParameter("bypass")->setValueNotifyingHost(1); play(1); check(wrong(1, 0) == 0, "Bypass is bit for bit the original"); p.apvts.getParameter("bypass")->setValueNotifyingHost(0);
+      |                                                                                      ~~~~~~~~~~~~^~~~
+/home/runner/work/TailChaser/TailChaser/tests/window_test.cpp:31:533: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   31 |         if (s == 58) { for (int i = 0; i < (int) p.presets.all().size(); ++i) { p.presets.load(i); play(.2); check(p.presets.index() == i && ! p.presets.modified(), "preset " + p.presets.current()); } set("depth", 33); check(p.presets.save("Test one") && ! p.presets.modified(), "own preset saved"); juce::MemoryBlock m; p.getStateInformation(m); TailProcessor two; two.setStateInformation(m.getData(), (int) m.getSize()); bool same = true; for (auto& k : TailProcessor::keys()) same = same && two.apvts.getParameter(k)->getValue() == p.apvts.getParameter(k)->getValue(); check(same && two.presets.current() == "Test one", "a saved project comes back the same"); two.setStateInformation("rubbish", 7); check(! p.presets.importText("nonsense") && p.presets.importText(p.presets.text("x")), "import takes good text and refuses bad"); for (auto& f : p.presets.dir().findChildFiles(juce::File::findFiles, false, "*.json")) f.deleteFile(); p.presets.rescan(); p.presets.load(0); }
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/TailChaser/TailChaser/tests/window_test.cpp:32:224: warning: ‘juce::AudioFormatWriter* juce::AudioFormat::createWriterFor(juce::OutputStream*, double, unsigned int, int, const juce::StringPairArray&, int)’ is deprecated: Use the function taking an AudioFormatWriterOptions instead. [-Wdeprecated-declarations]
+   32 |         if (s == 60) { const auto f = out.getChildFile("loop.wav"); f.deleteFile(); juce::WavAudioFormat w; auto o = std::make_unique<juce::FileOutputStream>(f); std::unique_ptr<juce::AudioFormatWriter> wr(w.createWriterFor(o.get(), 44100, 2, 24, {}, 0)); o.release(); const float* q[2] { L.data(), R.data() }; wr->writeFromFloatArrays(q, 2, (int) L.size()); wr.reset(); body.clean(f); }
+      |                                                                                                                                                                                                               ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/runner/work/TailChaser/TailChaser/build/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.h:127,
+                 from /home/runner/work/TailChaser/TailChaser/build/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.h:68:
+/home/runner/work/TailChaser/TailChaser/build/_deps/juce-src/modules/juce_audio_formats/format/juce_AudioFormat.h:179:24: note: declared here
+  179 |     AudioFormatWriter* createWriterFor (OutputStream* streamToWriteTo,
+      |                        ^~~~~~~~~~~~~~~
+[ 97%] Linking CXX executable window_test_artefacts/Release/window_test
+[ 97%] Built target window_test
+[ 98%] Linking CXX executable "TailChaser_artefacts/Release/Standalone/Tail Chaser"
+[ 98%] Built target TailChaser_Standalone
+[100%] Linking CXX shared module "TailChaser_artefacts/Release/VST3/Tail Chaser.vst3/Contents/x86_64-linux/Tail Chaser.so"
+removing moduleinfo.json
+creating /home/runner/work/TailChaser/TailChaser/build/TailChaser_artefacts/Release/VST3/Tail Chaser.vst3/Contents/Resources/moduleinfo.json
+[100%] Built target TailChaser_VST3
+ok:   delay reported to the host: 269.388 ms
+ok:   Auto before any sound asks to play first
+ok:   button Auto
+ok:   Auto set Tail start to 8 dB, Keep 29, Fade 73 ms
+ok:   button Undo
+ok:   Undo puts the settings back
+ok:   button Sync
+ok:   Sync: Fade 1/8 at 128 BPM is 234.375 ms
+ok:   button Sync
+ok:   button Guide
+ok:   button Close
+ok:   button About & Support
+ok:   button Close
+ok:   button 1 Original
+ok:   Original is the untouched sound, bit for bit
+ok:   button 2 Cleaned
+ok:   Depth 0 is bit for bit the original
+ok:   Mix 0 is bit for bit the original
+ok:   Bypass is bit for bit the original
+ok:   preset Default Tidy
+ok:   preset Tight Drums
+ok:   preset Reverb Trim
+ok:   preset Delay Clean
+ok:   preset Silence In
+ok:   preset Mix Bus Gentle
+ok:   preset Gated 80s
+ok:   own preset saved
+ok:   a saved project comes back the same
+ok:   import takes good text and refuses bad
+ok:   file cleaned
+ok:   the cleaned wav has the same length
+ok:   a missing file gives a message
+all passed
